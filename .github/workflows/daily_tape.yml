@@ -1,0 +1,41 @@
+name: Auto-Update Live BTC Institutional Tape
+
+on:
+  schedule:
+    # Runs 2x/day: 01:30 UTC (08:30 VN) & 13:30 UTC (20:30 VN) — $0/month on GitHub Actions
+    - cron: "30 1,13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-tape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch live BTC flow data & render dark-mode chart
+        run: python scripts/update_live_readme.py
+
+      - name: Commit and push updated tape
+        run: |
+          git config user.name "ZeroNoise Quant Bot"
+          git config user.email "zeronoise-bot@users.noreply.github.com"
+          git add README.md assets/live_btc_tape.png
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update live BTC institutional tape ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
