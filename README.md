@@ -60,6 +60,16 @@ Includes exact delta-position trading fees (`0.10%` per side) and historical 8-h
 
 *Takeaway: Scaling position size inversely with predicted volatility slashes Max Drawdown by ~74% while pushing risk-adjusted Sharpe higher.*
 
+### 3. Intraday `1H` Zero-Bias Audit (`17,628` Hourly Bars, `Entry = O[i]`)
+When we moved from daily research to live `1H` execution (`0.20%` round-trip fee + `0.05%` stop-loss slippage, strictly causal closed-bar features `<= i-1` entering at next-bar open `O[i]`), two quantitative lessons stood out:
+1. **Hard Intrabar Stop Loss (`0.95σ`) crushed `1H`-Close Stop Loss:** Waiting for a `1H` candle close exposed positions to violent intrabar spikes (worst single-trade loss `-5.61%`). Switching to immediate Hard Intrabar SL cut worst loss to **`-3.20%`** and doubled Short-side `1x` return (`+22.28% → +44.50%` `[SIM]`).
+2. **Single-Day ETF Flow (`1D`) had negative forward `24h` edge on Longs due to 1-day reporting lag (`-0.113%` avg `+24h`):** Replacing lagged `1D` ETF rules (`A0`) with **`5D` cumulative ETF regime + real-time Coinbase Premium + `72h` price structure (`A1`)** delivered clean gains across both Year 1 and Year 2:
+
+| Intraday `1H` Engine (`17,628` bars, Zero-Bias `Entry = O[i]`) | Trades (`S`/`L`) | Winrate | Profit Factor | 2Y Net `1x` (`Y1` / `Y2`) | Max DD (`1x`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `A0` Legacy (`1D/3D` ETF + `CB Prem`) | `224` (`134S`/`90L`) | `57.1%` | `1.17` | `+28.5%` (`+2.9%` / `+25.7%`) | `-21.4%` |
+| **`A1` Upgraded (`5D` ETF + `CB Prem` + `72h` Bull)** | **`241`** (`136S`/`105L`) | **`61.8%`** | **`1.35`** | **`+59.4%`** (`+13.6%` / `+45.9%`) | **`-17.8%`** |
+
 ---
 
 ## Quickstart: Free BigQuery `TimesFM 2.5` SQL
@@ -76,11 +86,11 @@ python vol_sizing_calculator.py --price 60000 --vol 0.0174 --equity 10000 --risk
 
 ## Want the Complete Automated Quant Desk?
 
-The full **[ZeroNoise BTC Quant Starter Kit (`$29`)](https://tiennduy.gumroad.com/l/twnga)** includes all 24 production modules:
+The full **[ZeroNoise BTC Quant Starter Kit (`$29`)](https://tiennduy.gumroad.com/l/twnga)** includes all 27 production modules (`v1.1`):
 - `data/refresh.py`: 2-year multi-source warehouse (Binance Perp/Spot, Funding, Coinbase Premium, Bitbo US Spot ETF Flows) with BigQuery Sandbox-safe upserts.
 - `forecast/timesfm_bq.py` & `eval_timesfm.py`: Automated `TimesFM 2.5` daily runner + 365-day walk-forward evaluator.
 - `factors/regime_rules.py` & `backtests/vol_sizing.py`: Full institutional regime factors (`S1`, `S3`, Coinbase Premium, Perp/Spot traps) + funding-adjusted backtester.
-- `publish/`: Automated dark-mode chart renderer, 4-Layer Thesis generator, `[SIM]` PnL Card maker, anti-chase live signal auto-grader, Telegram Dual-Tier Free/VIP Bot, and Zero-Browser Multi-Social API Poster (Bluesky, Mastodon, Discord).
+- `publish/`: Automated dark-mode chart renderer, 4-Layer Thesis generator, `[SIM]` PnL Card maker, `A1` Hard-SL live signal auto-grader (10-min Watcher), Telegram Dual-Tier Free/VIP Bot (with 3-retry backoff), Binance Square OpenAPI, Dev.to SEO, and Bluesky/Mastodon/Discord posters.
 
 ---
 
