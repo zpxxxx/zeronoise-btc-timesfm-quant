@@ -31,10 +31,10 @@ Most retail bots burn accounts because they run lagging indicators (`EMA`, `RSI`
 
 ![Live BTC Institutional Tape](assets/live_btc_tape.png)
 
-> **Live 4x/day Signal Alerts, 4-Layer Quant Theses & Verified `[SIM]` Ledger:**
+> **Live 1-Min Graded `[SIM]` Ledger (Nov 27 – Dec 05):** **`10W - 2L` (`83.3%` WR) | `+16.81%` (`1x` Unlevered) | `+3.30%` Vol-Sized (`0.5%` risk/trade) | 4 Consecutive Wins** (Latest: `P-20261205-A` SHORT `$44,726.7 -> $42,894.4` Full TP2 in 26 min, `+2.87%` 1x).
 > - **Free Telegram Channel:** [t.me/ZeroNoiseBTC](https://t.me/ZeroNoiseBTC)
 > - **Free `$0+` TimesFM 2.5 Starter Pack (Gumroad):** [Download Free Starter](https://tiennduy.gumroad.com/l/tcbtfm)
-> - **Full Production Quant Desk Repo (`$29`):** [Get Full Starter Kit v1.1](https://tiennduy.gumroad.com/l/twnga)
+> - **Full Production Quant Desk Repo (`$29` | `$19` Promo `FOUNDER19`):** [Get Full Starter Kit v1.1](https://tiennduy.gumroad.com/l/twnga/FOUNDER19)
 > - **Trade `BTCUSDT` Perpetuals (-10% Fee Rebate):** [Binance Futures Pro Link](https://www.binance.com/register?ref=1208504888)
 
 ---
