@@ -17,16 +17,16 @@ Most retail bots burn accounts because they run lagging indicators (`EMA`, `RSI`
 ## Live Institutional BTC Tape (Auto-Updated)
 
 <!-- LIVE_TAPE_START -->
-*Last auto-updated via GitHub Actions: **`2026-12-27 07:29 UTC`** (Sources: Hyperliquid Perp, Binance Vision Spot, Coinbase Exchange, Bitbo US Spot ETFs)*
+*Last auto-updated via GitHub Actions: **`2026-12-27 18:31 UTC`** (Sources: Hyperliquid Perp, Binance Vision Spot, Coinbase Exchange, Bitbo US Spot ETFs)*
 
 | Institutional Metric | Live Reading | Desk Interpretation |
 | :--- | :---: | :--- |
-| **BTCUSDT Price** | **`$49,514.0`** (`+1.05%` 24h) | Live perpetual tape |
-| **US Spot BTC ETF (`2026-12-23`)** | **`+$0M`** (1D) \| **`-$680M`** (5D) | Institutional outflow regime |
-| **Coinbase Spot Premium** | **`-0.075%`** | US spot selling discount |
-| **Perp / Spot 24h Volume Ratio** | **`2.9x`** | Rule #5 Derivatives Trap: Watching |
-| **Open Interest & 8h Funding** | **`51.0k BTC`** \| **`+0.0100%`** | Latest closed 1H Delta: `+1 BTC` |
-| **7D Realized Vol & Target Sizing** | **`2.93%`** (`±$1,449`) | 1-Sigma: `$48,065`–`$50,963` \| Size: **`17.1%` eq** (`0.5% / vol`, cap `1x`) |
+| **BTCUSDT Price** | **`$50,110.0`** (`+0.99%` 24h) | Live perpetual tape |
+| **US Spot BTC ETF (`2026-12-25`)** | **`+$0M`** (1D) \| **`-$153M`** (5D) | Institutional outflow regime |
+| **Coinbase Spot Premium** | **`-0.049%`** | Soft US spot bid |
+| **Perp / Spot 24h Volume Ratio** | **`2.7x`** | Rule #5 Derivatives Trap: Watching |
+| **Open Interest & 8h Funding** | **`50.9k BTC`** \| **`+0.0100%`** | Latest closed 1H Delta: `+135 BTC` |
+| **7D Realized Vol & Target Sizing** | **`2.93%`** (`±$1,467`) | 1-Sigma: `$48,643`–`$51,577` \| Size: **`17.1%` eq** (`0.5% / vol`, cap `1x`) |
 <!-- LIVE_TAPE_END -->
 
 ![Live BTC Institutional Tape](assets/live_btc_tape.png)
